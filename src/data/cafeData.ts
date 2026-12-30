@@ -1,3 +1,11 @@
+import heroInteriorImg from '../assets/images/hero_cafe_interior_1798629734386.jpg';
+import coffeeImg from '../assets/images/menu_signature_coffee_1798629736536.jpg';
+import pizzaImg from '../assets/images/menu_delicious_bites_1798629736810.jpg';
+import pastaImg from '../assets/images/menu_pasta_italian_1798630394224.jpg';
+import dessertsImg from '../assets/images/menu_sweet_treats_1798629737701.jpg';
+import mocktailsImg from '../assets/images/menu_mocktails_shakes_1798630391808.jpg';
+import dateTableImg from '../assets/images/date_experience_table_1798629736879.jpg';
+
 export type MenuCategory = 'all' | 'coffee' | 'pizza' | 'pasta' | 'desserts' | 'mocktails';
 
 export interface MenuCategoryCard {
@@ -43,13 +51,13 @@ export interface Reservation {
 }
 
 export const CAFE_IMAGES = {
-  heroInterior: '/src/assets/images/hero_cafe_interior_1798629734386.jpg',
-  coffee: '/src/assets/images/menu_signature_coffee_1798629736536.jpg',
-  pizza: '/src/assets/images/menu_delicious_bites_1798629736810.jpg',
-  pasta: '/src/assets/images/menu_pasta_italian_1798630394224.jpg',
-  desserts: '/src/assets/images/menu_sweet_treats_1798629737701.jpg',
-  mocktails: '/src/assets/images/menu_mocktails_shakes_1798630391808.jpg',
-  dateTable: '/src/assets/images/date_experience_table_1798629736879.jpg',
+  heroInterior: heroInteriorImg,
+  coffee: coffeeImg,
+  pizza: pizzaImg,
+  pasta: pastaImg,
+  desserts: dessertsImg,
+  mocktails: mocktailsImg,
+  dateTable: dateTableImg,
 } as const;
 
 export const CAFE_INFO = {
