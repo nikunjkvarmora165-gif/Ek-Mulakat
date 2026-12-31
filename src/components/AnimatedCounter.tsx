@@ -13,7 +13,8 @@ export function AnimatedCounter({
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const [display, setDisplay] = useState(0);
-  const startedRef = useRef(false);
+  const rafRef = useRef<number | null>(null);
+  const activeRef = useRef(false);
 
   useEffect(() => {
     const node = ref.current;
@@ -28,29 +29,50 @@ export function AnimatedCounter({
       return;
     }
 
+    const cancelAnimation = () => {
+      if (rafRef.current !== null) {
+        window.cancelAnimationFrame(rafRef.current);
+        rafRef.current = null;
+      }
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
-        if (!entries[0]?.isIntersecting || startedRef.current) return;
-        startedRef.current = true;
-        observer.unobserve(node);
+        const entry = entries[0];
+        if (!entry) return;
 
-        const startTime = performance.now();
-        const step = (now: number) => {
-          const elapsed = now - startTime;
-          const progress = Math.min(1, elapsed / durationMs);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          setDisplay(Math.round(eased * target));
-          if (progress < 1) {
-            window.requestAnimationFrame(step);
-          }
-        };
-        window.requestAnimationFrame(step);
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+          if (activeRef.current) return;
+          activeRef.current = true;
+          cancelAnimation();
+
+          const startTime = performance.now();
+          const step = (now: number) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(1, elapsed / durationMs);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setDisplay(Math.round(eased * target));
+            if (progress < 1) {
+              rafRef.current = window.requestAnimationFrame(step);
+            } else {
+              rafRef.current = null;
+            }
+          };
+          rafRef.current = window.requestAnimationFrame(step);
+        } else if (!entry.isIntersecting) {
+          activeRef.current = false;
+          cancelAnimation();
+          setDisplay(0);
+        }
       },
-      { threshold: 0.25 }
+      { threshold: [0, 0.2] }
     );
 
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimation();
+      observer.disconnect();
+    };
   }, [target, durationMs]);
 
   return (

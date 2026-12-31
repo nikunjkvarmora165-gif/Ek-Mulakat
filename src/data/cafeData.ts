@@ -90,7 +90,7 @@ export const CAFE_IMAGES = {
 } as const;
 
 export const CAFE_INFO = {
-  name: 'Mulakāte',
+  name: 'Mulakate',
   subtitle: 'The Date Café',
   motto: 'Every Meeting Has a Story.',
   address: 'Near Kalawad Road, Rajkot, Gujarat 360005',
@@ -416,14 +416,14 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'gallery-facade',
     src: CAFE_IMAGES.galleryEveningFacade,
-    alt: 'Warm twilight view looking inside Mulakāte date café through tall arched glass windows with glowing pendants and sheer linen drapes',
+    alt: 'Warm twilight view looking inside Mulakate date café through tall arched glass windows with glowing pendants and sheer linen drapes',
     caption: 'Warm golden light welcoming you every evening',
     category: 'Ambience',
   },
   {
     id: 'gallery-corner',
     src: CAFE_IMAGES.galleryCozyCorner,
-    alt: 'Intimate lounge corner at Mulakāte with curved oatmeal linen sofa, flickering amber candle, and arched plaster niche',
+    alt: 'Intimate lounge corner at Mulakate with curved oatmeal linen sofa, flickering amber candle, and arched plaster niche',
     caption: 'Quiet sofa corners lit by soft evening candles',
     category: 'Ambience',
   },
@@ -516,7 +516,7 @@ export function buildWhatsAppBookingMessage(reservation: Reservation): string {
       : null;
 
   const lines = [
-    '❤️ MULAKĀTE - THE DATE CAFÉ ❤️',
+    '❤️ MULAKATE - THE DATE CAFÉ ❤️',
     '',
     'New Table Booking Request',
     '',
@@ -540,7 +540,7 @@ export function buildWhatsAppBookingMessage(reservation: Reservation): string {
     '📝 Special Request:',
     specialRequest,
     '',
-    'Thank you for choosing Mulakāte!',
+    'Thank you for choosing Mulakate!',
     'Some meetings become beautiful memories. ❤️'
   );
 
@@ -584,7 +584,7 @@ export function isTimeSlotPast(isoDate: string, slot: string): boolean {
 export function buildWhatsAppCancellationMessage(reservation: Reservation): string {
   const formattedDate = formatBookingDate(reservation.date);
   return [
-    'MULAKĀTE - THE DATE CAFÉ',
+    'MULAKATE - THE DATE CAFÉ',
     '',
     'Table Booking Cancellation Request',
     '',

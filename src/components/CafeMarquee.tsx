@@ -12,28 +12,27 @@ export function CafeMarquee() {
   const items = [...MARQUEE_PHRASES, ...MARQUEE_PHRASES];
 
   return (
-    <div
-      aria-hidden="true"
-      className="cafe-marquee w-full overflow-hidden border-y border-[#3d362e] bg-[#29251f] py-3.5 text-[#f0ebe3]"
-    >
-      <div className="cafe-marquee-track">
-        {items.map((phrase, index) => (
-          <span
-            key={`${phrase}-${index}`}
-            className="inline-flex items-center gap-7 px-3.5 text-[11px] font-medium tracking-[0.22em] uppercase text-[#e5ddd1] whitespace-nowrap shrink-0"
-          >
+    <div aria-hidden="true" className="bg-[#fbf8f3] px-3 py-4 md:px-6 md:py-5">
+      <div className="cafe-marquee luxury-dark-ring mx-auto max-w-7xl overflow-hidden rounded-full border border-[#3e332a] bg-gradient-to-r from-[#1b1612] via-[#261e18] to-[#1b1612] py-3.5 text-[#f2eae0]">
+        <div className="cafe-marquee-track">
+          {items.map((phrase, index) => (
             <span
-              className={
-                index % 2 === 1
-                  ? 'font-serif italic normal-case tracking-normal text-[16px] text-[#d3a28c]'
-                  : ''
-              }
+              key={`${phrase}-${index}`}
+              className="inline-flex items-center gap-7 px-3.5 text-[11px] font-medium tracking-[0.22em] uppercase text-[#e8ded1] whitespace-nowrap shrink-0"
             >
-              {phrase}
+              <span
+                className={
+                  index % 2 === 1
+                    ? 'font-serif italic normal-case tracking-normal text-[16px] text-[#d6a481]'
+                    : ''
+                }
+              >
+                {phrase}
+              </span>
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#d6a481]/80" />
             </span>
-            <span className="inline-block h-1.5 w-1.5 rotate-45 border border-[#d3a28c]/70" />
-          </span>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -4,17 +4,18 @@
   --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  --color-ivory: #faf8f4;
-  --color-linen: #f0ebe3;
-  --color-sand: #e5ddd1;
-  --color-espresso: #29251f;
-  --color-umber: #433d35;
-  --color-taupe: #5f5850;
-  --color-muted: #6e675f;
-  --color-clay: #a66e58;
-  --color-clay-deep: #80513f;
-  --color-clay-tint: #f4ebe6;
-  --color-blush: #d3a28c;
+  --color-ivory: #fbf8f3;
+  --color-linen: #f2eae0;
+  --color-sand: #e0d3c2;
+  --color-espresso: #1b1612;
+  --color-umber: #3a3028;
+  --color-taupe: #584e44;
+  --color-muted: #6c6156;
+  --color-clay: #9a5a42;
+  --color-clay-deep: #74402d;
+  --color-clay-tint: #f6ebe3;
+  --color-blush: #d6a481;
+  --color-brass: #c99a72;
 }
 
 :root {
@@ -215,13 +216,18 @@
 .reveal {
   opacity: 0;
   transition-property: opacity, transform, clip-path;
-  transition-duration: 0.85s;
-  transition-timing-function: var(--ease-editorial);
+  transition-duration: 0.26s;
+  transition-delay: 0ms;
+  transition-timing-function: ease-out;
   will-change: opacity, transform;
 }
 
 .reveal[data-variant='fade-up'] {
   transform: translate3d(0, 28px, 0);
+}
+
+.reveal[data-variant='fade-up'][data-from='top'] {
+  transform: translate3d(0, -28px, 0);
 }
 
 .reveal[data-variant='fade-in'] {
@@ -230,6 +236,10 @@
 
 .reveal[data-variant='scale-soft'] {
   transform: translate3d(0, 18px, 0) scale(0.96);
+}
+
+.reveal[data-variant='scale-soft'][data-from='top'] {
+  transform: translate3d(0, -18px, 0) scale(0.96);
 }
 
 .reveal[data-variant='slide-left'] {
@@ -246,10 +256,17 @@
   clip-path: inset(12% 0% 0% 0%);
 }
 
+.reveal[data-variant='clip-up'][data-from='top'] {
+  transform: translate3d(0, -18px, 0) scale(1.03);
+  clip-path: inset(0% 0% 12% 0%);
+}
+
 .reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   clip-path: inset(0% 0% 0% 0%);
+  transition-duration: 0.82s;
+  transition-timing-function: var(--ease-editorial);
 }
 
 /* ==========================================================================
@@ -359,7 +376,7 @@
 
 .cafe-card-lift:hover {
   transform: translate3d(0, -8px, 0);
-  box-shadow: 0 22px 44px -22px rgba(41, 37, 31, 0.24);
+  box-shadow: 0 26px 52px -24px rgba(27, 22, 18, 0.28);
 }
 
 /* ==========================================================================
@@ -446,23 +463,24 @@
 .timeline-line-draw {
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 1.25s var(--ease-editorial) 0.2s;
+  transition: transform 0.25s ease-out 0ms;
 }
 
 .reveal.is-visible .timeline-line-draw,
 .timeline-line-draw.is-visible {
   transform: scaleX(1);
+  transition: transform 1.2s var(--ease-editorial) 0.18s;
 }
 
 /* Tactile fine editorial paper shimmer (zero external asset needed) */
 .cafe-paper-grain {
   background-image: radial-gradient(
-      rgba(166, 110, 88, 0.045) 1px,
+      rgba(154, 90, 66, 0.05) 1px,
       transparent 0
     ),
-    radial-gradient(rgba(41, 37, 31, 0.025) 1px, transparent 0);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
+    radial-gradient(rgba(27, 22, 18, 0.025) 1px, transparent 0);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
 }
 
 /* Luxury baseline mask-up headline choreography */
@@ -523,11 +541,12 @@
 .reveal .rule-draw-scroll {
   transform-origin: left center;
   transform: scaleX(0);
-  transition: transform 0.9s var(--ease-editorial) 180ms;
+  transition: transform 0.24s ease-out 0ms;
 }
 
 .reveal.is-visible .rule-draw-scroll {
   transform: scaleX(1);
+  transition: transform 0.88s var(--ease-editorial) 160ms;
 }
 
 /* Slow gentle float for overlapping inset café photography */
@@ -629,7 +648,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(211, 162, 140, 0.9),
+    rgba(214, 164, 129, 0.95),
     transparent
   );
   animation: featuredShimmer 4.8s ease-in-out infinite;
@@ -653,23 +672,36 @@
   animation: popCheck 0.28s var(--ease-editorial) both;
 }
 
-/* Subtle espresso grain overlay for dark luxury bands */
+/* Subtle velvet espresso grain overlay for dark luxury sanctuary bands */
 .espresso-surface {
-  background-image: radial-gradient(
-      rgba(211, 162, 140, 0.06) 1px,
-      transparent 0
-    ),
-    radial-gradient(rgba(250, 248, 244, 0.025) 1px, transparent 0);
-  background-size: 36px 36px;
-  background-position: 0 0, 18px 18px;
+  background-color: #1b1612;
+  background-image:
+    radial-gradient(rgba(214, 164, 129, 0.085) 1px, transparent 0),
+    radial-gradient(rgba(251, 248, 243, 0.03) 1px, transparent 0),
+    linear-gradient(135deg, #1b1612 0%, #261e18 52%, #17120e 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+  background-position: 0 0, 16px 16px, 0 0;
 }
 
 /* Soft dotted leader line for printed café tasting menu */
 .menu-leader-dots {
   flex: 1 1 auto;
-  border-bottom: 1px dotted rgba(166, 110, 88, 0.35);
+  border-bottom: 1.5px dotted rgba(154, 90, 66, 0.38);
   margin: 0 0.6rem 0.3rem;
   min-width: 1rem;
+}
+
+/* Sculpted champagne hairline highlight for luxury containers */
+.luxury-ring {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 252, 247, 0.85),
+    0 28px 60px -34px rgba(27, 22, 18, 0.28);
+}
+
+.luxury-dark-ring {
+  box-shadow:
+    inset 0 1px 0 rgba(214, 164, 129, 0.28),
+    0 32px 70px -32px rgba(15, 11, 8, 0.58);
 }
 
 /* ==========================================================================

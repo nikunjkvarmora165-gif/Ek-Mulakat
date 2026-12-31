@@ -7,8 +7,8 @@ export function CafeSteamMark({
   tone = 'light',
   className = '',
 }: CafeSteamMarkProps) {
-  const strokeColor = tone === 'light' ? '#d3a28c' : '#A66E58';
-  const cupColor = tone === 'light' ? '#f0ebe3' : '#29251f';
+  const strokeColor = tone === 'light' ? '#d8a88b' : '#9f6249';
+  const cupColor = tone === 'light' ? '#f2ece2' : '#211c17';
 
   return (
     <svg

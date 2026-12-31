@@ -151,8 +151,8 @@ export function BookingForm({
   };
 
   const fieldClass =
-    'w-full bg-white border border-[#ded5ca] p-[14px] font-sans text-[14px] text-[#29251f] placeholder:text-[#8c847a] rounded-none outline-none focus:border-[#A66E58] transition-colors';
-  const labelClass = 'text-[13px] font-semibold text-[#29251f]';
+    'w-full bg-[#fffdfa] border border-[#dfd1bf] px-4.5 py-3.5 font-sans text-[14px] text-[#1b1612] placeholder:text-[#8c7f72] rounded-2xl outline-none focus:border-[#9a5a42] focus:ring-3 focus:ring-[#9a5a42]/14 transition-all';
+  const labelClass = 'text-[13px] font-semibold text-[#1b1612]';
 
   if (confirmed) {
     const exp =
@@ -162,80 +162,80 @@ export function BookingForm({
     const formattedDate = formatBookingDate(confirmed.date);
 
     return (
-      <div className="receipt-settle border border-[#ded5ca] bg-white p-6 md:p-8 text-left shadow-[0_18px_40px_-28px_rgba(41,37,31,0.3)]">
-        <div className="flex items-center gap-3 text-[#80513f] mb-4">
-          <span className="inline-flex h-8 w-8 items-center justify-center border border-[#A66E58] bg-[#f4ebe6]">
-            <Check className="h-4 w-4" strokeWidth={2} />
+      <div className="receipt-settle rounded-3xl border border-[#dfd4c5] bg-white p-6 md:p-8 text-left shadow-[0_20px_44px_-28px_rgba(33,28,23,0.3)]">
+        <div className="flex items-center gap-3 text-[#7b4935] mb-4">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#9f6249] bg-[#f5ebe4]">
+            <Check className="h-4 w-4" strokeWidth={2.2} />
           </span>
-          <p className="text-sm font-semibold text-[#29251f]">
+          <p className="text-sm font-semibold text-[#211c17]">
             Booking ready for WhatsApp ·{' '}
             <span className="tabular-nums">{confirmed.reference}</span>
           </p>
         </div>
 
-        <h3 className="font-serif text-2xl text-[#29251f] mb-2">
+        <h3 className="font-serif text-2xl text-[#211c17] mb-2">
           Thank you, {confirmed.name}.
         </h3>
-        <p className="text-sm text-[#5f5850] mb-6">
+        <p className="text-sm text-[#595148] mb-6">
           Your booking details are saved on this device. Tap below to open
           WhatsApp with your formatted booking message and send it to confirm.
         </p>
 
-        <dl className="divide-y divide-[#e5ddd1] border-y border-[#e5ddd1] text-sm">
+        <dl className="divide-y divide-[#e2d7c8] border-y border-[#e2d7c8] text-sm">
           <div className="flex justify-between py-2.5 gap-4">
-            <dt className="text-[#6e675f]">Date Package</dt>
-            <dd className="text-right font-medium text-[#29251f]">
+            <dt className="text-[#6d645b]">Date Package</dt>
+            <dd className="text-right font-medium text-[#211c17]">
               {exp.title}
               {exp.price > 0 ? ` — ${formatINR(exp.price)}` : ''}
             </dd>
           </div>
           <div className="flex justify-between py-2.5 gap-4">
-            <dt className="text-[#6e675f]">Booking Date</dt>
-            <dd className="text-right font-medium text-[#29251f] tabular-nums">
+            <dt className="text-[#6d645b]">Booking Date</dt>
+            <dd className="text-right font-medium text-[#211c17] tabular-nums">
               {formattedDate}
             </dd>
           </div>
           <div className="flex justify-between py-2.5 gap-4">
-            <dt className="text-[#6e675f]">Time & Guests</dt>
-            <dd className="text-right font-medium text-[#29251f] tabular-nums">
+            <dt className="text-[#6d645b]">Time & Guests</dt>
+            <dd className="text-right font-medium text-[#211c17] tabular-nums">
               {confirmed.time} · {confirmed.guests}{' '}
               {confirmed.guests === 1 ? 'Guest' : 'Guests'}
             </dd>
           </div>
           <div className="flex justify-between py-2.5 gap-4">
-            <dt className="text-[#6e675f]">Seating Preference</dt>
-            <dd className="text-right font-medium text-[#29251f]">
+            <dt className="text-[#6d645b]">Seating Preference</dt>
+            <dd className="text-right font-medium text-[#211c17]">
               {confirmed.seating}
             </dd>
           </div>
           {confirmed.addOns && confirmed.addOns.length > 0 && (
             <div className="flex justify-between py-2.5 gap-4">
-              <dt className="text-[#6e675f]">Date Add-ons</dt>
-              <dd className="text-right text-[#29251f] max-w-[260px]">
+              <dt className="text-[#6d645b]">Date Add-ons</dt>
+              <dd className="text-right text-[#211c17] max-w-[260px]">
                 {confirmed.addOns.join(', ')}
               </dd>
             </div>
           )}
           {confirmed.totalEstimate && confirmed.totalEstimate > 0 && (
             <div className="flex justify-between py-2.5 gap-4">
-              <dt className="text-[#6e675f]">Estimated Total</dt>
-              <dd className="text-right font-semibold text-[#A66E58] tabular-nums">
+              <dt className="text-[#6d645b]">Estimated Total</dt>
+              <dd className="text-right font-semibold text-[#9f6249] tabular-nums">
                 {formatINR(confirmed.totalEstimate)} (Pay at café)
               </dd>
             </div>
           )}
           {confirmed.pairedItems.length > 0 && (
             <div className="flex justify-between py-2.5 gap-4">
-              <dt className="text-[#6e675f]">Menu Notes</dt>
-              <dd className="text-right text-[#29251f]">
+              <dt className="text-[#6d645b]">Menu Notes</dt>
+              <dd className="text-right text-[#211c17]">
                 {confirmed.pairedItems.join(', ')}
               </dd>
             </div>
           )}
           {confirmed.notes && (
             <div className="flex justify-between py-2.5 gap-4">
-              <dt className="text-[#6e675f]">Special Request</dt>
-              <dd className="text-right text-[#29251f] max-w-[260px]">
+              <dt className="text-[#6d645b]">Special Request</dt>
+              <dd className="text-right text-[#211c17] max-w-[260px]">
                 {confirmed.notes}
               </dd>
             </div>
@@ -247,18 +247,18 @@ export function BookingForm({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-sheen inline-flex min-h-[48px] items-center justify-center bg-[#A66E58] px-6 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#80513f] hover:-translate-y-0.5 whitespace-nowrap shrink-0"
+            className="btn-sheen inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#9f6249] px-7 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#7b4935] hover:-translate-y-0.5 hover:shadow-[0_14px_26px_-14px_rgba(123,73,53,0.65)] whitespace-nowrap shrink-0"
           >
             Open WhatsApp &amp; Send ↗
           </a>
           <button
             type="button"
             onClick={() => handleCopyMessage(confirmed)}
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 border border-[#ded5ca] bg-[#faf8f4] px-4 py-2.5 text-sm font-medium text-[#29251f] transition-colors hover:border-[#A66E58] hover:text-[#A66E58] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#dfd4c5] bg-[#faf7f2] px-5 py-2.5 text-sm font-medium text-[#211c17] transition-colors hover:border-[#9f6249] hover:text-[#9f6249] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-[#80513f]" />
+                <Check className="h-4 w-4 text-[#7b4935]" />
                 Copied message
               </>
             ) : (
@@ -271,7 +271,7 @@ export function BookingForm({
           <button
             type="button"
             onClick={() => setConfirmed(null)}
-            className="inline-flex min-h-[48px] items-center justify-center border border-[#A66E58] px-5 py-2.5 text-sm font-medium text-[#A66E58] transition-colors hover:bg-[#f4ebe6] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#9f6249] px-5 py-2.5 text-sm font-medium text-[#9f6249] transition-colors hover:bg-[#f5ebe4] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Book another table
           </button>
@@ -372,7 +372,7 @@ export function BookingForm({
           ))}
         </select>
         {availableTimeSlots.length === 0 && !errors.time && (
-          <p className="text-xs text-[#6e675f]">
+          <p className="text-xs text-[#6d645b]">
             All slots for today have passed. Please choose a future date.
           </p>
         )}
@@ -446,7 +446,7 @@ export function BookingForm({
       <div className="flex flex-col gap-2.5 sm:col-span-2">
         <div className="flex items-baseline justify-between gap-2">
           <span className={labelClass}>Custom Date Add-ons (Optional)</span>
-          <span className="text-xs text-[#6e675f]">
+          <span className="text-xs text-[#6d645b]">
             Prepared before your arrival
           </span>
         </div>
@@ -461,30 +461,30 @@ export function BookingForm({
                 role="checkbox"
                 aria-checked={checked}
                 onClick={() => onToggleAddOn(addon.id)}
-                className={`flex items-start justify-between gap-3 border p-3.5 text-left transition-all duration-200 cursor-pointer active:scale-[0.985] ${
+                className={`flex items-start justify-between gap-3 rounded-2xl border p-4 text-left transition-all duration-200 cursor-pointer active:scale-[0.985] ${
                   checked
-                    ? 'border-[#A66E58] bg-[#f4ebe6] shadow-[0_8px_18px_-14px_rgba(166,110,88,0.65)]'
-                    : 'border-[#ded5ca] bg-white hover:border-[#b9a594] hover:-translate-y-0.5'
+                    ? 'border-[#9f6249] bg-[#f5ebe4] shadow-[0_10px_22px_-14px_rgba(159,98,73,0.65)]'
+                    : 'border-[#dfd4c5] bg-white hover:border-[#b9a28d] hover:-translate-y-0.5'
                 }`}
               >
                 <div className="min-w-0">
-                  <p className="flex items-center gap-2 text-[13px] font-semibold text-[#29251f]">
+                  <p className="flex items-center gap-2 text-[13px] font-semibold text-[#211c17]">
                     <span
-                      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center border ${
+                      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-md border ${
                         checked
-                          ? 'border-[#A66E58] bg-[#A66E58] text-white'
-                          : 'border-[#c8bfb3] bg-white'
+                          ? 'border-[#9f6249] bg-[#9f6249] text-white'
+                          : 'border-[#c8bcb0] bg-white'
                       }`}
                     >
                       {checked && <Check className="h-3 w-3" strokeWidth={2.5} />}
                     </span>
                     <span className="truncate">{addon.label}</span>
                   </p>
-                  <p className="mt-1 pl-6 text-[11px] leading-snug text-[#6e675f]">
+                  <p className="mt-1 pl-6 text-[11px] leading-snug text-[#6d645b]">
                     {addon.description}
                   </p>
                 </div>
-                <span className="text-xs font-bold text-[#A66E58] tabular-nums whitespace-nowrap shrink-0 pt-0.5">
+                <span className="text-xs font-bold text-[#9f6249] tabular-nums whitespace-nowrap shrink-0 pt-0.5">
                   +{formatINR(addon.price)}
                 </span>
               </button>
@@ -493,9 +493,9 @@ export function BookingForm({
         </div>
 
         {totalEstimate > 0 && (
-          <div className="receipt-settle mt-1 flex items-center justify-between gap-4 border border-[#d8cec0] bg-white px-4 py-3 text-sm">
+          <div className="receipt-settle mt-1 flex items-center justify-between gap-4 rounded-2xl border border-[#dfd4c5] bg-white px-5 py-3.5 text-sm shadow-sm">
             <div>
-              <p className="text-xs text-[#6e675f]">
+              <p className="text-xs text-[#6d645b]">
                 {activeExperience.price > 0
                   ? `${activeExperience.title}`
                   : 'Custom add-ons'}
@@ -505,11 +505,11 @@ export function BookingForm({
                     }`
                   : ''}
               </p>
-              <p className="text-[11px] text-[#77716a]">
+              <p className="text-[11px] text-[#776e65]">
                 Pay comfortably at the café
               </p>
             </div>
-            <p className="font-serif text-xl font-medium text-[#29251f] tabular-nums whitespace-nowrap shrink-0">
+            <p className="font-serif text-xl font-medium text-[#211c17] tabular-nums whitespace-nowrap shrink-0">
               {formatINR(totalEstimate)}
             </p>
           </div>
@@ -517,19 +517,19 @@ export function BookingForm({
       </div>
 
       {pairedItems.length > 0 && (
-        <div className="sm:col-span-2 border-y border-[#ded5ca] py-3.5">
-          <p className="text-[13px] font-semibold text-[#29251f] mb-2">
+        <div className="sm:col-span-2 rounded-2xl border border-[#dfd4c5] bg-white/80 px-4 py-3.5">
+          <p className="text-[13px] font-semibold text-[#211c17] mb-2">
             Pre-selected from our menu ({pairedItems.length})
           </p>
           <ul className="space-y-1.5">
             {pairedItems.map((item) => (
               <li
                 key={item.id}
-                className="flex items-center justify-between text-sm text-[#29251f]"
+                className="flex items-center justify-between text-sm text-[#211c17]"
               >
                 <span>
                   {item.name} ·{' '}
-                  <span className="text-[#6e675f] tabular-nums">
+                  <span className="text-[#6d645b] tabular-nums">
                     {formatINR(item.price)}
                   </span>
                 </span>
@@ -537,7 +537,7 @@ export function BookingForm({
                   type="button"
                   onClick={() => onRemovePairedItem(item.id)}
                   aria-label={`Remove ${item.name} from reservation note`}
-                  className="inline-flex h-7 w-7 items-center justify-center text-[#6e675f] hover:text-[#A66E58] cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[#6d645b] transition-colors hover:bg-[#f2ece2] hover:text-[#9f6249] cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -563,7 +563,7 @@ export function BookingForm({
 
       <button
         type="submit"
-        className="btn-sheen sm:col-span-2 w-full p-[16px] bg-[#A66E58] text-white border-none text-[15px] font-medium cursor-pointer transition-all duration-200 hover:bg-[#80513f] hover:-translate-y-0.5 hover:shadow-[0_14px_26px_-14px_rgba(128,81,63,0.7)] active:translate-y-0"
+        className="btn-sheen sm:col-span-2 w-full rounded-full px-6 py-4 bg-[#9f6249] text-white border-none text-[15px] font-medium cursor-pointer transition-all duration-200 hover:bg-[#7b4935] hover:-translate-y-0.5 hover:shadow-[0_16px_28px_-14px_rgba(123,73,53,0.72)] active:translate-y-0"
       >
         Confirm Reservation on WhatsApp ↗
       </button>

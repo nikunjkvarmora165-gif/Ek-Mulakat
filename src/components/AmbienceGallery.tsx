@@ -82,18 +82,18 @@ export function AmbienceGallery() {
   return (
     <section
       id="gallery"
-      className="cafe-paper-grain bg-[#faf8f4] py-20 md:py-28 border-b border-[#e5ddd1] overflow-x-clip"
+      className="cafe-paper-grain bg-[#fbf8f3] py-20 md:py-28 overflow-x-clip"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <Reveal variant="slide-left" className="max-w-xl">
-            <p className="text-xs font-semibold tracking-[0.22em] text-[#A66E58] uppercase mb-3">
-              INSIDE MULAKĀTE
+            <p className="text-xs font-semibold tracking-[0.22em] text-[#9f6249] uppercase mb-3">
+              INSIDE MULAKATE
             </p>
-            <h2 className="font-serif text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.18] text-[#29251f]">
-              Moments &amp; <em className="italic text-[#A66E58]">Ambience.</em>
+            <h2 className="font-serif text-[clamp(2rem,3.4vw,3rem)] font-medium leading-[1.18] text-[#211c17]">
+              Moments &amp; <em className="italic text-[#9f6249]">Ambience.</em>
             </h2>
-            <p className="mt-3 text-base text-[#5f5850]">
+            <p className="mt-3 text-base text-[#595148]">
               A quiet look inside our space, table settings, and coffee bar. Tap
               any photo to view full screen.
             </p>
@@ -103,7 +103,7 @@ export function AmbienceGallery() {
             <div
               role="tablist"
               aria-label="Filter gallery photos"
-              className="inline-flex flex-wrap items-center gap-1 bg-[#f0ebe3] p-1"
+              className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f2ece2] p-1 border border-[#e2d7c8]"
             >
               {GALLERY_FILTERS.map((filter) => {
                 const active = activeFilter === filter.id;
@@ -114,10 +114,10 @@ export function AmbienceGallery() {
                     type="button"
                     aria-selected={active}
                     onClick={() => setActiveFilter(filter.id)}
-                    className={`px-3 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#faf8f4] text-[#29251f] shadow-sm'
-                        : 'text-[#5f5850] hover:text-[#29251f]'
+                        ? 'bg-[#faf7f2] text-[#211c17] shadow-sm'
+                        : 'text-[#595148] hover:text-[#211c17]'
                     }`}
                   >
                     {filter.label}
@@ -168,7 +168,7 @@ export function AmbienceGallery() {
                   type="button"
                   onClick={() => openPhotoById(photo.id)}
                   aria-label={`Open photo: ${photo.caption}`}
-                  className={`group relative block w-full overflow-hidden bg-[#f0ebe3] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${heightClass}`}
+                  className={`group relative block w-full overflow-hidden rounded-[28px] bg-[#f2eae0] text-left shadow-[0_18px_40px_-24px_rgba(27,22,18,0.34)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 ${heightClass}`}
                 >
                   <SafeImage
                     src={photo.src}
@@ -177,12 +177,12 @@ export function AmbienceGallery() {
                     className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.07]"
                   />
                   {/* Subtle resting bottom gradient + lifted hover caption */}
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#29251f]/75 via-[#29251f]/10 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-95" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#211c17]/78 via-[#211c17]/12 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-95" />
                   <div className="pointer-events-none absolute inset-x-0 bottom-0 translate-y-1 p-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-y-0">
-                    <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#d3a28c]">
+                    <p className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#d8a88b]">
                       {photo.category}
                     </p>
-                    <p className="mt-0.5 font-serif text-sm text-[#faf8f4] md:text-[15px] line-clamp-1">
+                    <p className="mt-0.5 font-serif text-sm text-[#faf7f2] md:text-[15px] line-clamp-1">
                       {photo.caption}
                     </p>
                   </div>
@@ -192,14 +192,14 @@ export function AmbienceGallery() {
           })}
         </div>
 
-        <Reveal variant="fade-in" delay={200} className="mt-8 flex items-center justify-between border-t border-[#e5ddd1] pt-6">
-          <p className="text-xs text-[#6e675f] tabular-nums">
+        <Reveal variant="fade-in" delay={200} className="mt-8 flex items-center justify-between border-t border-[#e2d7c8] pt-6">
+          <p className="text-xs text-[#6d645b] tabular-nums">
             Showing {visiblePhotos.length} of {GALLERY_PHOTOS.length} moments
           </p>
           <button
             type="button"
             onClick={() => setActiveIndex(0)}
-            className="text-xs font-medium text-[#a66e58] hover:text-[#80513f] underline underline-offset-4 transition-colors cursor-pointer"
+            className="text-xs font-medium text-[#9f6249] hover:text-[#7b4935] underline underline-offset-4 transition-colors cursor-pointer"
           >
             Open slideshow viewer ↗
           </button>
@@ -212,7 +212,7 @@ export function AmbienceGallery() {
           role="dialog"
           aria-modal="true"
           aria-label="Ambience photo gallery viewer"
-          className="backdrop-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#29251f]/95 backdrop-blur-md p-4 md:p-8"
+          className="backdrop-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#211c17]/95 backdrop-blur-md p-4 md:p-8"
         >
           <div
             className="absolute inset-0"
@@ -222,20 +222,20 @@ export function AmbienceGallery() {
 
           <div className="lightbox-zoom-in relative z-10 flex w-full max-w-4xl flex-col items-center">
             <div className="mb-3 flex w-full items-center justify-between text-[#f8f3eb]">
-              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#d3a28c] tabular-nums">
+              <p className="text-xs font-medium tracking-[0.16em] uppercase text-[#d8a88b] tabular-nums">
                 {activePhoto.category} · {activeIndex + 1} / {GALLERY_PHOTOS.length}
               </p>
               <button
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close photo viewer"
-                className="inline-flex h-10 w-10 items-center justify-center text-[#f8f3eb] transition-colors hover:text-[#d3a28c] cursor-pointer"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#faf7f2]/10 text-[#f8f3eb] transition-colors hover:bg-[#9f6249] hover:text-[#faf7f2] cursor-pointer"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="relative w-full overflow-hidden bg-[#1e1b16] shadow-2xl">
+            <div className="relative w-full overflow-hidden rounded-[32px] bg-[#16120e] shadow-2xl border border-[#3d3229]/60">
               <SafeImage
                 key={activePhoto.id}
                 src={activePhoto.src}
@@ -249,7 +249,7 @@ export function AmbienceGallery() {
                 type="button"
                 onClick={showPrev}
                 aria-label="Previous photo"
-                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center bg-[#29251f]/75 text-[#faf8f4] transition-all duration-200 hover:bg-[#A66E58] hover:scale-105 cursor-pointer"
+                className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#211c17]/75 text-[#faf7f2] transition-all duration-200 hover:bg-[#9f6249] hover:scale-105 cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -258,7 +258,7 @@ export function AmbienceGallery() {
                 type="button"
                 onClick={showNext}
                 aria-label="Next photo"
-                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center bg-[#29251f]/75 text-[#faf8f4] transition-all duration-200 hover:bg-[#A66E58] hover:scale-105 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#211c17]/75 text-[#faf7f2] transition-all duration-200 hover:bg-[#9f6249] hover:scale-105 cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
@@ -278,9 +278,9 @@ export function AmbienceGallery() {
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`View photo ${idx + 1}: ${thumb.category}`}
-                    className={`relative h-12 w-16 shrink-0 overflow-hidden transition-all duration-200 cursor-pointer ${
+                    className={`relative h-12 w-16 shrink-0 overflow-hidden rounded-xl transition-all duration-200 cursor-pointer ${
                       isCurrent
-                        ? 'ring-2 ring-[#d3a28c] opacity-100 scale-105'
+                        ? 'ring-2 ring-[#d8a88b] opacity-100 scale-105'
                         : 'opacity-45 hover:opacity-85'
                     }`}
                   >

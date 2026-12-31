@@ -81,20 +81,20 @@ export function ReservationDrawer({
       aria-labelledby="reservation-drawer-title"
     >
       <div
-        className="backdrop-fade-in absolute inset-0 bg-[#29251f]/50 backdrop-blur-[2px]"
+        className="backdrop-fade-in absolute inset-0 bg-[#1b1612]/60 backdrop-blur-[4px]"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="drawer-panel-in relative z-10 flex h-full w-full max-w-xl flex-col bg-[#faf8f4] border-l border-[#e5ddd1] shadow-2xl overflow-hidden">
-        <div className="flex items-start justify-between border-b border-[#e5ddd1] px-6 py-5 md:px-8">
+      <div className="drawer-panel-in relative z-10 flex h-full w-full max-w-xl flex-col bg-[#fbf8f3] border-l border-[#dfd1bf] shadow-2xl overflow-hidden md:my-3 md:mr-3 md:h-[calc(100%-24px)] md:rounded-[36px]">
+        <div className="flex items-start justify-between border-b border-[#e5d8c8] px-6 py-5 md:px-8">
           <div>
-            <p className="text-xs font-medium text-[#a66e58] mb-1">
-              Mulakāte · Rajkot
+            <p className="text-xs font-medium text-[#9a5a42] mb-1">
+              Mulakate · Rajkot
             </p>
             <h2
               id="reservation-drawer-title"
-              className="font-serif text-2xl font-medium text-[#29251f]"
+              className="font-serif text-2xl font-medium text-[#1b1612]"
             >
               Reserve your table
             </h2>
@@ -104,20 +104,20 @@ export function ReservationDrawer({
             type="button"
             onClick={onClose}
             aria-label="Close reservation panel"
-            className="inline-flex h-10 w-10 items-center justify-center text-[#433d35] transition-colors hover:text-[#a66e58] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f2eae0] text-[#3a3028] transition-colors hover:bg-[#e7dac9] hover:text-[#9a5a42] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <div className="flex items-center gap-6 border-b border-[#e5ddd1] px-6 md:px-8">
+        <div className="flex items-center gap-6 border-b border-[#e2d7c8] px-6 md:px-8">
           <button
             type="button"
             onClick={() => setTab('new')}
             className={`py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               tab === 'new'
-                ? 'border-[#a66e58] text-[#29251f]'
-                : 'border-transparent text-[#6e675f] hover:text-[#29251f]'
+                ? 'border-[#9f6249] text-[#211c17]'
+                : 'border-transparent text-[#6d645b] hover:text-[#211c17]'
             }`}
           >
             New reservation
@@ -127,8 +127,8 @@ export function ReservationDrawer({
             onClick={() => setTab('saved')}
             className={`py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
               tab === 'saved'
-                ? 'border-[#a66e58] text-[#29251f]'
-                : 'border-transparent text-[#6e675f] hover:text-[#29251f]'
+                ? 'border-[#9f6249] text-[#211c17]'
+                : 'border-transparent text-[#6d645b] hover:text-[#211c17]'
             }`}
           >
             Saved bookings ({reservations.length})
@@ -150,11 +150,11 @@ export function ReservationDrawer({
           ) : (
             <div className="space-y-5">
               {cancelledNotice && (
-                <div className="border border-[#d8cec0] bg-[#f0ebe3] p-4 text-sm text-[#29251f]">
+                <div className="rounded-2xl border border-[#d8cbb9] bg-[#f2ece2] p-4 text-sm text-[#211c17]">
                   <p className="font-medium tabular-nums">
                     Cancellation opened for {cancelledNotice.reference}.
                   </p>
-                  <p className="mt-1 text-xs text-[#5f5850]">
+                  <p className="mt-1 text-xs text-[#595148]">
                     Please press <strong>Send</strong> in WhatsApp so the café
                     receives your cancellation request.
                   </p>
@@ -163,14 +163,14 @@ export function ReservationDrawer({
                       href={cancelledNotice.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs font-medium text-[#a66e58] hover:text-[#80513f] underline underline-offset-2"
+                      className="text-xs font-medium text-[#9f6249] hover:text-[#7b4935] underline underline-offset-2"
                     >
                       Open WhatsApp again ↗
                     </a>
                     <button
                       type="button"
                       onClick={() => setCancelledNotice(null)}
-                      className="text-xs text-[#6e675f] hover:text-[#29251f] cursor-pointer"
+                      className="text-xs text-[#6d645b] hover:text-[#211c17] cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -180,22 +180,22 @@ export function ReservationDrawer({
 
               {reservations.length === 0 ? (
                 <div className="py-12 text-center">
-                  <p className="font-serif text-xl text-[#29251f] mb-2">
+                  <p className="font-serif text-xl text-[#211c17] mb-2">
                     No saved bookings yet
                   </p>
-                  <p className="text-sm text-[#6e675f] mb-6 max-w-xs mx-auto">
+                  <p className="text-sm text-[#6d645b] mb-6 max-w-xs mx-auto">
                     Reserve a table or curated date experience and your confirmation details will appear here.
                   </p>
                   <button
                     type="button"
                     onClick={() => setTab('new')}
-                    className="inline-flex min-h-[44px] items-center justify-center bg-[#a66e58] px-6 py-2.5 text-sm font-medium text-[#faf8f4] hover:bg-[#80513f] transition-colors cursor-pointer"
+                    className="btn-sheen inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#9f6249] px-7 py-2.5 text-sm font-medium text-[#faf7f2] hover:bg-[#7b4935] transition-colors cursor-pointer"
                   >
                     Book a Table
                   </button>
                 </div>
               ) : (
-                <ul className="divide-y divide-[#e5ddd1]">
+                <ul className="divide-y divide-[#e2d7c8]">
                   {reservations.map((booking) => {
                     const exp = DATE_EXPERIENCES.find(
                       (item) => item.id === booking.experienceId
@@ -207,35 +207,35 @@ export function ReservationDrawer({
                       <li key={booking.id} className="py-5 first:pt-0">
                         <div className="flex items-start justify-between gap-4">
                           <div>
-                            <p className="text-xs font-medium text-[#a66e58] tabular-nums">
+                            <p className="text-xs font-medium text-[#9f6249] tabular-nums">
                               {booking.reference} · {booking.date} · {booking.time}
                             </p>
-                            <h3 className="font-serif text-xl text-[#29251f] mt-1">
+                            <h3 className="font-serif text-xl text-[#211c17] mt-1">
                               {exp ? exp.title : 'Table Reservation'}
                             </h3>
-                            <p className="text-sm text-[#5f5850] mt-1">
+                            <p className="text-sm text-[#595148] mt-1">
                               {booking.name} · {booking.guests}{' '}
                               {booking.guests === 1 ? 'guest' : 'guests'} ·{' '}
                               {booking.seating}
                             </p>
                             {booking.pairedItems.length > 0 && (
-                              <p className="text-xs text-[#6e675f] mt-1.5">
+                              <p className="text-xs text-[#6d645b] mt-1.5">
                                 Menu notes: {booking.pairedItems.join(', ')}
                               </p>
                             )}
                             {booking.addOns && booking.addOns.length > 0 && (
-                              <p className="text-xs text-[#6e675f] mt-1">
+                              <p className="text-xs text-[#6d645b] mt-1">
                                 Add-ons: {booking.addOns.join(', ')}
                               </p>
                             )}
                             {booking.totalEstimate && booking.totalEstimate > 0 ? (
-                              <p className="text-xs font-medium text-[#29251f] mt-1.5 tabular-nums">
+                              <p className="text-xs font-medium text-[#211c17] mt-1.5 tabular-nums">
                                 Estimated total: {formatINR(booking.totalEstimate)}
                               </p>
                             ) : (
                               exp &&
                               exp.price > 0 && (
-                                <p className="text-xs font-medium text-[#29251f] mt-1.5 tabular-nums">
+                                <p className="text-xs font-medium text-[#211c17] mt-1.5 tabular-nums">
                                   Package: {formatINR(exp.price)}
                                 </p>
                               )
@@ -248,18 +248,18 @@ export function ReservationDrawer({
                               setConfirmCancelId(isConfirming ? null : booking.id)
                             }
                             aria-label={`Cancel reservation ${booking.reference}`}
-                            className="inline-flex h-9 w-9 items-center justify-center text-[#6e675f] hover:text-[#9b3a2b] transition-colors shrink-0 cursor-pointer"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#6d645b] hover:bg-[#f2ece2] hover:text-[#9b3a2b] transition-colors shrink-0 cursor-pointer"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </div>
 
                         {isConfirming && (
-                          <div className="mt-4 border border-[#d8cec0] bg-[#f0ebe3] p-4 text-xs text-[#29251f]">
+                          <div className="mt-4 rounded-2xl border border-[#d8cbb9] bg-[#f2ece2] p-4 text-xs text-[#211c17]">
                             <p className="font-medium">
                               Cancel booking {booking.reference}?
                             </p>
-                            <p className="mt-1 text-[#5f5850]">
+                            <p className="mt-1 text-[#595148]">
                               This will open WhatsApp with your cancellation message.
                               Please press <strong>Send</strong> so the café gets it.
                             </p>
@@ -269,14 +269,14 @@ export function ReservationDrawer({
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={() => handleConfirmCancel(booking)}
-                                className="inline-flex min-h-[36px] items-center justify-center bg-[#a66e58] px-3.5 py-2 text-xs font-medium text-[#faf8f4] hover:bg-[#80513f] transition-colors"
+                                className="inline-flex min-h-[36px] items-center justify-center rounded-full bg-[#9f6249] px-4 py-2 text-xs font-medium text-[#faf7f2] hover:bg-[#7b4935] transition-colors"
                               >
                                 Cancel &amp; Send on WhatsApp ↗
                               </a>
                               <button
                                 type="button"
                                 onClick={() => setConfirmCancelId(null)}
-                                className="inline-flex min-h-[36px] items-center justify-center border border-[#d8cec0] bg-[#faf8f4] px-3.5 py-2 text-xs font-medium text-[#433d35] hover:border-[#a66e58] cursor-pointer"
+                                className="inline-flex min-h-[36px] items-center justify-center rounded-full border border-[#d8cbb9] bg-[#faf7f2] px-4 py-2 text-xs font-medium text-[#3f362e] hover:border-[#9f6249] cursor-pointer"
                               >
                                 Keep booking
                               </button>
