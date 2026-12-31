@@ -27,7 +27,7 @@ export function SafeImage({
       >
         <Coffee className="h-8 w-8 text-[#a66e58] mb-3" strokeWidth={1.5} />
         <p className="font-serif text-lg text-[#29251f]">
-          {fallbackLabel || 'Ek Mulakat'}
+          {fallbackLabel || 'Mulakāte'}
         </p>
         <p className="text-xs text-[#6e675f] mt-1 max-w-[220px]">{alt}</p>
       </div>

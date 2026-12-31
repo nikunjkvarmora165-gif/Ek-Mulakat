@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import {
+  DATE_ADDONS,
   DATE_EXPERIENCES,
   MENU_ITEMS,
   Reservation,
@@ -10,28 +11,27 @@ import {
   buildWhatsAppBookingUrl,
   formatBookingDate,
   formatINR,
+  getLocalTodayISO,
+  isTimeSlotPast,
 } from '../data/cafeData';
 
 interface BookingFormProps {
   selectedExperienceId: string;
   onExperienceChange: (id: string) => void;
+  selectedAddOnIds: string[];
+  onToggleAddOn: (id: string) => void;
   pairedItemIds: string[];
   onRemovePairedItem: (id: string) => void;
   onCreateReservation: (reservation: Reservation) => void;
   idPrefix: string;
 }
 
-function getTodayISO(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
 
 export function BookingForm({
   selectedExperienceId,
   onExperienceChange,
+  selectedAddOnIds,
+  onToggleAddOn,
   pairedItemIds,
   onRemovePairedItem,
   onCreateReservation,
@@ -39,7 +39,7 @@ export function BookingForm({
 }: BookingFormProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
-  const [date, setDate] = useState(getTodayISO);
+  const [date, setDate] = useState(getLocalTodayISO);
   const [time, setTime] = useState('');
   const [guests, setGuests] = useState('');
   const [seating, setSeating] = useState<string>(SEATING_PREFERENCES[0]);
@@ -47,6 +47,14 @@ export function BookingForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [confirmed, setConfirmed] = useState<Reservation | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const availableTimeSlots = TIME_SLOTS.filter((slot) => !isTimeSlotPast(date, slot));
+
+  useEffect(() => {
+    if (time && isTimeSlotPast(date, time)) {
+      setTime('');
+    }
+  }, [date, time]);
 
   useEffect(() => {
     if (confirmed) {
@@ -58,6 +66,13 @@ export function BookingForm({
   const activeExperience =
     DATE_EXPERIENCES.find((exp) => exp.id === selectedExperienceId) ??
     DATE_EXPERIENCES[0];
+
+  const selectedAddOns = selectedAddOnIds
+    .map((id) => DATE_ADDONS.find((addon) => addon.id === id))
+    .filter((addon): addon is NonNullable<typeof addon> => Boolean(addon));
+
+  const addOnsSubtotal = selectedAddOns.reduce((sum, addon) => sum + addon.price, 0);
+  const totalEstimate = activeExperience.price + addOnsSubtotal;
 
   const pairedItems = pairedItemIds
     .map((id) => MENU_ITEMS.find((item) => item.id === id))
@@ -71,11 +86,13 @@ export function BookingForm({
     if (!/^[0-9]{10}$/.test(phone.trim())) {
       next.phone = 'Please enter a valid 10-digit phone number.';
     }
-    if (!date || date < getTodayISO()) {
+    if (!date || date < getLocalTodayISO()) {
       next.date = 'Please select today or a future date.';
     }
     if (!time) {
       next.time = 'Please select a time slot.';
+    } else if (isTimeSlotPast(date, time)) {
+      next.time = 'This time slot has already passed. Please choose an upcoming time.';
     }
     const guestNum = Number(guests);
     if (!guests || guestNum < 1 || guestNum > 6) {
@@ -97,7 +114,7 @@ export function BookingForm({
     const code = Math.floor(1000 + Math.random() * 9000);
     const reservation: Reservation = {
       id: `${Date.now()}-${code}`,
-      reference: `EM-${code}`,
+      reference: `ML-${code}`,
       name: name.trim(),
       phone: phone.trim(),
       date,
@@ -106,6 +123,8 @@ export function BookingForm({
       experienceId: activeExperience.id,
       seating,
       pairedItems: pairedItems.map((item) => item.name),
+      addOns: selectedAddOns.map((addon) => `${addon.label} (${formatINR(addon.price)})`),
+      totalEstimate: totalEstimate > 0 ? totalEstimate : undefined,
       notes: notes.trim(),
       createdAt: new Date().toISOString(),
     };
@@ -143,7 +162,7 @@ export function BookingForm({
     const formattedDate = formatBookingDate(confirmed.date);
 
     return (
-      <div className="border border-[#ded5ca] bg-white p-6 md:p-8 text-left">
+      <div className="receipt-settle border border-[#ded5ca] bg-white p-6 md:p-8 text-left shadow-[0_18px_40px_-28px_rgba(41,37,31,0.3)]">
         <div className="flex items-center gap-3 text-[#80513f] mb-4">
           <span className="inline-flex h-8 w-8 items-center justify-center border border-[#A66E58] bg-[#f4ebe6]">
             <Check className="h-4 w-4" strokeWidth={2} />
@@ -189,6 +208,22 @@ export function BookingForm({
               {confirmed.seating}
             </dd>
           </div>
+          {confirmed.addOns && confirmed.addOns.length > 0 && (
+            <div className="flex justify-between py-2.5 gap-4">
+              <dt className="text-[#6e675f]">Date Add-ons</dt>
+              <dd className="text-right text-[#29251f] max-w-[260px]">
+                {confirmed.addOns.join(', ')}
+              </dd>
+            </div>
+          )}
+          {confirmed.totalEstimate && confirmed.totalEstimate > 0 && (
+            <div className="flex justify-between py-2.5 gap-4">
+              <dt className="text-[#6e675f]">Estimated Total</dt>
+              <dd className="text-right font-semibold text-[#A66E58] tabular-nums">
+                {formatINR(confirmed.totalEstimate)} (Pay at café)
+              </dd>
+            </div>
+          )}
           {confirmed.pairedItems.length > 0 && (
             <div className="flex justify-between py-2.5 gap-4">
               <dt className="text-[#6e675f]">Menu Notes</dt>
@@ -212,7 +247,7 @@ export function BookingForm({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center bg-[#A66E58] px-6 py-3 text-[15px] font-medium text-white transition-colors duration-300 hover:bg-[#80513f] whitespace-nowrap shrink-0"
+            className="btn-sheen inline-flex min-h-[48px] items-center justify-center bg-[#A66E58] px-6 py-3 text-[15px] font-medium text-white transition-all duration-200 hover:bg-[#80513f] hover:-translate-y-0.5 whitespace-nowrap shrink-0"
           >
             Open WhatsApp &amp; Send ↗
           </a>
@@ -301,7 +336,7 @@ export function BookingForm({
         <input
           id={`${idPrefix}-bookingDate`}
           type="date"
-          min={getTodayISO()}
+          min={getLocalTodayISO()}
           value={date}
           onChange={(e) => setDate(e.target.value)}
           required
@@ -325,13 +360,22 @@ export function BookingForm({
           aria-invalid={Boolean(errors.time)}
           className={`${fieldClass} tabular-nums`}
         >
-          <option value="">Select time</option>
-          {TIME_SLOTS.map((slot) => (
+          <option value="">
+            {availableTimeSlots.length === 0
+              ? 'No slots left today'
+              : 'Select time'}
+          </option>
+          {availableTimeSlots.map((slot) => (
             <option key={slot} value={slot}>
               {slot}
             </option>
           ))}
         </select>
+        {availableTimeSlots.length === 0 && !errors.time && (
+          <p className="text-xs text-[#6e675f]">
+            All slots for today have passed. Please choose a future date.
+          </p>
+        )}
         {errors.time && (
           <p className="text-xs text-[#9b3a2b]">{errors.time}</p>
         )}
@@ -398,6 +442,80 @@ export function BookingForm({
         </select>
       </div>
 
+      {/* Custom Date Builder: Optional Add-ons */}
+      <div className="flex flex-col gap-2.5 sm:col-span-2">
+        <div className="flex items-baseline justify-between gap-2">
+          <span className={labelClass}>Custom Date Add-ons (Optional)</span>
+          <span className="text-xs text-[#6e675f]">
+            Prepared before your arrival
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {DATE_ADDONS.map((addon) => {
+            const checked = selectedAddOnIds.includes(addon.id);
+            return (
+              <button
+                key={addon.id}
+                type="button"
+                role="checkbox"
+                aria-checked={checked}
+                onClick={() => onToggleAddOn(addon.id)}
+                className={`flex items-start justify-between gap-3 border p-3.5 text-left transition-all duration-200 cursor-pointer active:scale-[0.985] ${
+                  checked
+                    ? 'border-[#A66E58] bg-[#f4ebe6] shadow-[0_8px_18px_-14px_rgba(166,110,88,0.65)]'
+                    : 'border-[#ded5ca] bg-white hover:border-[#b9a594] hover:-translate-y-0.5'
+                }`}
+              >
+                <div className="min-w-0">
+                  <p className="flex items-center gap-2 text-[13px] font-semibold text-[#29251f]">
+                    <span
+                      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center border ${
+                        checked
+                          ? 'border-[#A66E58] bg-[#A66E58] text-white'
+                          : 'border-[#c8bfb3] bg-white'
+                      }`}
+                    >
+                      {checked && <Check className="h-3 w-3" strokeWidth={2.5} />}
+                    </span>
+                    <span className="truncate">{addon.label}</span>
+                  </p>
+                  <p className="mt-1 pl-6 text-[11px] leading-snug text-[#6e675f]">
+                    {addon.description}
+                  </p>
+                </div>
+                <span className="text-xs font-bold text-[#A66E58] tabular-nums whitespace-nowrap shrink-0 pt-0.5">
+                  +{formatINR(addon.price)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {totalEstimate > 0 && (
+          <div className="receipt-settle mt-1 flex items-center justify-between gap-4 border border-[#d8cec0] bg-white px-4 py-3 text-sm">
+            <div>
+              <p className="text-xs text-[#6e675f]">
+                {activeExperience.price > 0
+                  ? `${activeExperience.title}`
+                  : 'Custom add-ons'}
+                {selectedAddOns.length > 0 && activeExperience.price > 0
+                  ? ` + ${selectedAddOns.length} ${
+                      selectedAddOns.length === 1 ? 'add-on' : 'add-ons'
+                    }`
+                  : ''}
+              </p>
+              <p className="text-[11px] text-[#77716a]">
+                Pay comfortably at the café
+              </p>
+            </div>
+            <p className="font-serif text-xl font-medium text-[#29251f] tabular-nums whitespace-nowrap shrink-0">
+              {formatINR(totalEstimate)}
+            </p>
+          </div>
+        )}
+      </div>
+
       {pairedItems.length > 0 && (
         <div className="sm:col-span-2 border-y border-[#ded5ca] py-3.5">
           <p className="text-[13px] font-semibold text-[#29251f] mb-2">
@@ -445,7 +563,7 @@ export function BookingForm({
 
       <button
         type="submit"
-        className="sm:col-span-2 w-full p-[16px] bg-[#A66E58] text-white border-none text-[15px] font-medium cursor-pointer transition-colors duration-300 hover:bg-[#80513f]"
+        className="btn-sheen sm:col-span-2 w-full p-[16px] bg-[#A66E58] text-white border-none text-[15px] font-medium cursor-pointer transition-all duration-200 hover:bg-[#80513f] hover:-translate-y-0.5 hover:shadow-[0_14px_26px_-14px_rgba(128,81,63,0.7)] active:translate-y-0"
       >
         Confirm Reservation on WhatsApp ↗
       </button>

@@ -1,10 +1,16 @@
-import heroInteriorImg from '../assets/images/hero_cafe_interior_1798629734386.jpg';
-import coffeeImg from '../assets/images/menu_signature_coffee_1798629736536.jpg';
-import pizzaImg from '../assets/images/menu_delicious_bites_1798629736810.jpg';
-import pastaImg from '../assets/images/menu_pasta_italian_1798630394224.jpg';
-import dessertsImg from '../assets/images/menu_sweet_treats_1798629737701.jpg';
-import mocktailsImg from '../assets/images/menu_mocktails_shakes_1798630391808.jpg';
-import dateTableImg from '../assets/images/date_experience_table_1798629736879.jpg';
+import heroInteriorImg from '../assets/images/hero_cafe_interior_1798629734386.webp';
+import heroCoffeeVignetteImg from '../assets/images/hero_coffee_vignette_1798696740798.webp';
+import storyBaristaPourImg from '../assets/images/story_barista_pour_1798696738542.webp';
+import storyWindowBoothImg from '../assets/images/story_window_booth_1798696739436.webp';
+import coffeeImg from '../assets/images/menu_signature_coffee_1798629736536.webp';
+import pizzaImg from '../assets/images/menu_delicious_bites_1798629736810.webp';
+import pastaImg from '../assets/images/menu_pasta_italian_1798630394224.webp';
+import dessertsImg from '../assets/images/menu_sweet_treats_1798629737701.webp';
+import mocktailsImg from '../assets/images/menu_mocktails_shakes_1798630391808.webp';
+import dateTableImg from '../assets/images/date_experience_table_1798629736879.webp';
+import dateFloralTapersImg from '../assets/images/date_floral_tapers_1798696741376.webp';
+import galleryEveningFacadeImg from '../assets/images/gallery_evening_facade_1798696742816.webp';
+import galleryCozyCornerImg from '../assets/images/gallery_cozy_corner_1798696740765.webp';
 
 export type MenuCategory = 'all' | 'coffee' | 'pizza' | 'pasta' | 'desserts' | 'mocktails';
 
@@ -35,6 +41,21 @@ export interface DateExperience {
   includes: string[];
 }
 
+export interface DateAddon {
+  id: string;
+  label: string;
+  description: string;
+  price: number;
+}
+
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+  category: string;
+}
+
 export interface Reservation {
   id: string;
   reference: string;
@@ -46,32 +67,42 @@ export interface Reservation {
   experienceId: string;
   seating: string;
   pairedItems: string[];
+  addOns?: string[];
+  totalEstimate?: number;
   notes: string;
   createdAt: string;
 }
 
 export const CAFE_IMAGES = {
   heroInterior: heroInteriorImg,
+  heroCoffeeVignette: heroCoffeeVignetteImg,
+  storyBaristaPour: storyBaristaPourImg,
+  storyWindowBooth: storyWindowBoothImg,
   coffee: coffeeImg,
   pizza: pizzaImg,
   pasta: pastaImg,
   desserts: dessertsImg,
   mocktails: mocktailsImg,
   dateTable: dateTableImg,
+  dateFloralTapers: dateFloralTapersImg,
+  galleryEveningFacade: galleryEveningFacadeImg,
+  galleryCozyCorner: galleryCozyCornerImg,
 } as const;
 
 export const CAFE_INFO = {
-  name: 'Ek Mulakat',
+  name: 'Mulakāte',
   subtitle: 'The Date Café',
   motto: 'Every Meeting Has a Story.',
   address: 'Near Kalawad Road, Rajkot, Gujarat 360005',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Mulakate+The+Date+Cafe+Near+Kalawad+Road+Rajkot+Gujarat+360005',
   hours: '11:00 AM – 11:30 PM',
   hoursNote: 'Open daily',
   phoneDisplay: '+91 92929 10001',
   phoneHref: 'tel:+919292910001',
   whatsappNumber: '919292910001',
   instagramUrl: 'https://instagram.com/',
-  instagramHandle: '@ekmulakat.rajkot',
+  instagramHandle: '@mulakate.rajkot',
 } as const;
 
 export const HOSPITALITY_HIGHLIGHTS = [
@@ -352,8 +383,79 @@ export const TIME_SLOTS = [
   '8:00 PM',
   '9:00 PM',
   '10:00 PM',
-  '11:00 PM',
 ] as const;
+
+export const DATE_ADDONS: DateAddon[] = [
+  {
+    id: 'rose-bouquet',
+    label: 'Fresh Rose Bouquet',
+    description: 'Seasonal white & blush roses arranged at your table',
+    price: 299,
+  },
+  {
+    id: 'mini-cake',
+    label: 'Mini Celebration Cake',
+    description: 'Eggless dark chocolate bento cake for two',
+    price: 499,
+  },
+  {
+    id: 'note-card',
+    label: 'Handwritten Note Card',
+    description: 'Cream linen card with your personal message',
+    price: 149,
+  },
+  {
+    id: 'table-styling',
+    label: 'Candle & Floral Styling',
+    description: 'Extra beeswax tapers and soft table petals',
+    price: 349,
+  },
+];
+
+export const GALLERY_PHOTOS: GalleryPhoto[] = [
+  {
+    id: 'gallery-facade',
+    src: CAFE_IMAGES.galleryEveningFacade,
+    alt: 'Warm twilight view looking inside Mulakāte date café through tall arched glass windows with glowing pendants and sheer linen drapes',
+    caption: 'Warm golden light welcoming you every evening',
+    category: 'Ambience',
+  },
+  {
+    id: 'gallery-corner',
+    src: CAFE_IMAGES.galleryCozyCorner,
+    alt: 'Intimate lounge corner at Mulakāte with curved oatmeal linen sofa, flickering amber candle, and arched plaster niche',
+    caption: 'Quiet sofa corners lit by soft evening candles',
+    category: 'Ambience',
+  },
+  {
+    id: 'gallery-booth',
+    src: CAFE_IMAGES.storyWindowBooth,
+    alt: 'Sunlit two-seater window booth with warm oak chairs, oatmeal cushions, and chamomile bud vase',
+    caption: 'Sunlit window booths for unhurried mornings',
+    category: 'Ambience',
+  },
+  {
+    id: 'gallery-florals',
+    src: CAFE_IMAGES.dateFloralTapers,
+    alt: 'Fresh blush and ivory roses beside glowing cream beeswax taper candles and handwritten note card',
+    caption: 'Fresh florals and beeswax tapers prepared for two',
+    category: 'Date Setup',
+  },
+  {
+    id: 'gallery-pour',
+    src: CAFE_IMAGES.storyBaristaPour,
+    alt: 'Barista pouring silky steamed milk latte art into speckled ceramic cup over travertine counter',
+    caption: 'Small-batch coffee poured fresh to order',
+    category: 'Coffee Craft',
+  },
+  {
+    id: 'gallery-two-cups',
+    src: CAFE_IMAGES.heroCoffeeVignette,
+    alt: 'Two matching speckled ceramic cappuccino cups side by side on linen napkin and travertine table',
+    caption: 'Two warm cups waiting in golden sunlight',
+    category: 'Coffee Craft',
+  },
+];
 
 export const SEATING_PREFERENCES = [
   'Quiet corner booth',
@@ -403,11 +505,22 @@ export function buildWhatsAppBookingMessage(reservation: Reservation): string {
   const specialRequest =
     noteLines.length > 0 ? noteLines.join('\n') : 'No special request';
 
-  return [
-    '❤️ EK MULAKAT - THE DATE CAFÉ ❤️',
+  const addOnLines =
+    reservation.addOns && reservation.addOns.length > 0
+      ? `✨ Date Add-ons: ${reservation.addOns.join(', ')}`
+      : null;
+
+  const estimateLine =
+    reservation.totalEstimate && reservation.totalEstimate > 0
+      ? `💰 Estimated Total: ${formatINR(reservation.totalEstimate)} (Pay at café)`
+      : null;
+
+  const lines = [
+    '❤️ MULAKĀTE - THE DATE CAFÉ ❤️',
     '',
     'New Table Booking Request',
     '',
+    `Ref: ${reservation.reference}`,
     `👤 Customer Name: ${reservation.name}`,
     `📞 Phone Number: ${reservation.phone}`,
     '',
@@ -416,18 +529,76 @@ export function buildWhatsAppBookingMessage(reservation: Reservation): string {
     `👥 Guests: ${guestsLabel}`,
     '',
     `💝 Date Package: ${packageLabel}`,
+  ];
+
+  if (addOnLines) lines.push(addOnLines);
+  if (estimateLine) lines.push(estimateLine);
+
+  lines.push(
     `🪑 Seating Preference: ${reservation.seating}`,
     '',
     '📝 Special Request:',
     specialRequest,
     '',
-    'Thank you for choosing Ek Mulakat!',
-    'Some meetings become beautiful memories. ❤️',
-  ].join('\n');
+    'Thank you for choosing Mulakāte!',
+    'Some meetings become beautiful memories. ❤️'
+  );
+
+  return lines.join('\n');
 }
 
 export function buildWhatsAppBookingUrl(reservation: Reservation): string {
   return `https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent(
     buildWhatsAppBookingMessage(reservation)
+  )}`;
+}
+
+export function getLocalTodayISO(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+export function parseTimeSlotToMinutes(slot: string): number {
+  const match = slot.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+  if (!match) return -1;
+  let hours = Number(match[1]);
+  const minutes = Number(match[2]);
+  const period = match[3].toUpperCase();
+  if (period === 'AM' && hours === 12) hours = 0;
+  if (period === 'PM' && hours !== 12) hours += 12;
+  return hours * 60 + minutes;
+}
+
+export function isTimeSlotPast(isoDate: string, slot: string): boolean {
+  if (!isoDate || isoDate !== getLocalTodayISO()) return false;
+  const slotMinutes = parseTimeSlotToMinutes(slot);
+  if (slotMinutes < 0) return false;
+  const now = new Date();
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  return slotMinutes <= currentMinutes;
+}
+
+export function buildWhatsAppCancellationMessage(reservation: Reservation): string {
+  const formattedDate = formatBookingDate(reservation.date);
+  return [
+    'MULAKĀTE - THE DATE CAFÉ',
+    '',
+    'Table Booking Cancellation Request',
+    '',
+    `Reference: ${reservation.reference}`,
+    `Customer Name: ${reservation.name}`,
+    `Booking Date: ${formattedDate}`,
+    `Booking Time: ${reservation.time}`,
+    '',
+    'Please cancel this table reservation request. Thank you!',
+  ].join('\n');
+}
+
+export function buildWhatsAppCancellationUrl(reservation: Reservation): string {
+  return `https://wa.me/${CAFE_INFO.whatsappNumber}?text=${encodeURIComponent(
+    buildWhatsAppCancellationMessage(reservation)
   )}`;
 }
