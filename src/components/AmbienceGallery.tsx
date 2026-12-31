@@ -103,7 +103,7 @@ export function AmbienceGallery() {
             <div
               role="tablist"
               aria-label="Filter gallery photos"
-              className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#f2ece2] p-1 border border-[#e2d7c8]"
+              className="inline-flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-[26px] border border-[#e2d7c8] bg-[#f2ece2] p-1.5 shadow-[inset_0_1px_0_rgba(255,252,247,0.65)]"
             >
               {GALLERY_FILTERS.map((filter) => {
                 const active = activeFilter === filter.id;
@@ -114,10 +114,10 @@ export function AmbienceGallery() {
                     type="button"
                     aria-selected={active}
                     onClick={() => setActiveFilter(filter.id)}
-                    className={`rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                       active
-                        ? 'bg-[#faf7f2] text-[#211c17] shadow-sm'
-                        : 'text-[#595148] hover:text-[#211c17]'
+                        ? 'bg-[#fbf8f3] text-[#1b1612] shadow-[0_6px_16px_-8px_rgba(27,22,18,0.3)] ring-1 ring-[#dfd1bf]/80'
+                        : 'text-[#595148] hover:bg-[#fbf8f3]/55 hover:text-[#1b1612]'
                     }`}
                   >
                     {filter.label}

@@ -564,25 +564,29 @@ export default function App() {
             >
               <Reveal
                 variant="fade-up"
-                className="flex flex-col gap-5 border-b border-[#e5d8c8] pb-8 lg:flex-row lg:items-end lg:justify-between"
+                className="flex flex-col gap-6 border-b border-[#e5d8c8] pb-8"
               >
-                <div>
-                  <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9a5a42] uppercase mb-2">
-                    TABLE MENU
-                  </p>
-                  <h3 className="font-serif text-3xl font-medium text-[#1b1612]">
-                    Café Selection
-                  </h3>
-                  <p className="text-sm text-[#6c6156] mt-1.5">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                  <div>
+                    <p className="text-[11px] font-semibold tracking-[0.22em] text-[#9a5a42] uppercase mb-2">
+                      TABLE MENU
+                    </p>
+                    <h3 className="font-serif text-3xl font-medium leading-[1.15] text-[#1b1612]">
+                      Cafe
+                      <br />
+                      Selection
+                    </h3>
+                  </div>
+                  <p className="text-sm text-[#6c6156] sm:max-w-xs sm:text-right">
                     Select any dish to attach it as a note for your table booking.
                   </p>
                 </div>
 
-                {/* Interactive segmented filter tabs */}
+                {/* Interactive segmented filter tabs — single clean row on desktop, safe sculpted wrap on mobile */}
                 <div
                   role="tablist"
                   aria-label="Filter menu by category"
-                  className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#e0d3c2] bg-[#f2eae0] p-1"
+                  className="inline-flex w-fit max-w-full flex-wrap items-center gap-1.5 rounded-[26px] border border-[#e0d3c2] bg-[#f2eae0] p-1.5 shadow-[inset_0_1px_0_rgba(255,252,247,0.65)]"
                 >
                   {MENU_TABS.map((tab) => {
                     const active = activeCategory === tab.id;
@@ -593,10 +597,10 @@ export default function App() {
                         type="button"
                         aria-selected={active}
                         onClick={() => setActiveCategory(tab.id)}
-                        className={`rounded-full px-3.5 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
+                        className={`rounded-full px-4 py-2 text-xs font-medium transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer ${
                           active
-                            ? 'bg-[#fbf8f3] text-[#1b1612] shadow-sm'
-                            : 'text-[#584e44] hover:text-[#1b1612]'
+                            ? 'bg-[#fbf8f3] text-[#1b1612] shadow-[0_6px_16px_-8px_rgba(27,22,18,0.32)] ring-1 ring-[#dfd1bf]/80'
+                            : 'text-[#584e44] hover:bg-[#fbf8f3]/55 hover:text-[#1b1612]'
                         }`}
                       >
                         {tab.label}
